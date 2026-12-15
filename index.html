@@ -55,7 +55,6 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(rgba(5, 8, 17, 0.24), rgba(5, 8, 17, 0.42)), url('bg.jpeg') center/cover fixed no-repeat;
       background-color: #050811;
       color: #f8fafc;
       min-height: 100vh;
@@ -63,6 +62,17 @@
       overflow-x: hidden;
       position: relative;
     }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(rgba(5, 8, 17, 0.24), rgba(5, 8, 17, 0.42)),
+                  url('bg.jpeg') center/cover no-repeat;
+      pointer-events: none;
+    }
+
 
     /* 3. Subtle Noise / Grain Overlay */
     .noise-overlay {
@@ -410,7 +420,10 @@
       .panel { padding: 20px; border-radius: 26px; }
       .profiles-list { grid-template-columns: 1fr; }
       h1 { font-size: 2.15rem; }
-      .menubar-hide-mobile { display: none; }
+      .os-menubar { padding: 0 12px; }
+      .menubar-nav { gap: 10px; }
+      .menubar-item { font-size: 0.72rem; }
+
     }
 
     .profile-btn {
