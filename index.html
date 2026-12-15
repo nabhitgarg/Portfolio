@@ -3,10 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nabhit Garg</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Nabhit Garg — Computer Science Student & Developer</title>
+  <meta name="description" content="Official portfolio of Nabhit Garg, first-year B.Tech Computer Science student at Manipal University Jaipur. Explore C programming projects, skills, certifications, and coding profiles.">
+  <meta name="keywords" content="Nabhit Garg, Nabhit Garg portfolio, Manipal University Jaipur, Computer Science, C programming, Vercel">
+  <meta name="author" content="Nabhit Garg">
+  <link rel="canonical" href="https://portfolio-nabhitgarg.vercel.app/">
+  <meta property="og:title" content="Nabhit Garg — Portfolio">
+  <meta property="og:description" content="First-year Computer Science student at Manipal University Jaipur exploring core systems, logic, and problem-solving through C.">
+  <meta property="og:url" content="https://portfolio-nabhitgarg.vercel.app/">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nabhit Garg",
+    "url": "https://portfolio-nabhitgarg.vercel.app/",
+    "email": "mailto:contact.nabhitgarg@gmail.com",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Manipal University Jaipur"
+    },
+    "sameAs": [
+      "https://github.com/nabhitgarg",
+      "https://leetcode.com/u/nabhit/",
+      "https://www.codechef.com/users/nabhitgarg"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     html {
       scroll-behavior: smooth;
@@ -51,8 +78,7 @@
     .bento-grid .panel:nth-child(4) { animation-delay: 0.24s; }
     .bento-grid .panel:nth-child(5) { animation-delay: 0.30s; }
     .bento-grid .panel:nth-child(6) { animation-delay: 0.36s; }
-    .bento-grid .panel:nth-child(7) { animation-delay: 0.42s; }
-
+    
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -342,11 +368,7 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
-    .badge.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(125, 211, 252, 0.42);
-      color: #bae6fd;
-    }
+    
 
     .degree-row {
       display: flex;
@@ -405,12 +427,7 @@
       box-shadow: 0 6px 14px rgba(56, 189, 248, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.75);
     }
 
-    .skill-pill.highlight, .skill-pill.learning {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.05));
-      border-color: rgba(125, 211, 252, 0.4);
-      border-top-color: rgba(186, 230, 253, 0.65);
-      color: #e0f2fe;
-    }
+    
 
     .profiles-list {
       display: grid;
@@ -456,6 +473,48 @@
     .lc-dot { background-color: #ffa116; box-shadow: 0 0 10px rgba(255, 161, 22, 0.85); }
     .cc-dot { background-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.85); }
     .mail-dot { background-color: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.85); }
+    .connect-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .connect-row .profile-btn {
+      flex: 1;
+      min-width: 0;
+    }
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(5, 8, 17, 0.25) 60%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(4px) saturate(180%);
+      -webkit-backdrop-filter: blur(4px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-email-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(5, 8, 17, 0.22) 55%, rgba(56, 189, 248, 0.14) 100%);
+      border-color: rgba(125, 211, 252, 0.45);
+      border-top-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 18px 36px -8px rgba(56, 189, 248, 0.34), inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
+    }
+    .copy-email-btn:active {
+      transform: translateY(-1px) scale(0.995);
+    }
+
 
     .modal-overlay {
       position: fixed;
@@ -597,13 +656,13 @@
   <nav class="os-menubar" aria-label="Portfolio Menu Bar">
     <div class="menubar-left">
       <span class="menubar-brand"> </span>
-      <a href="#projects" class="menubar-item menubar-hide-mobile">Projects</a>
-      <a href="#skills" class="menubar-item menubar-hide-mobile">Skills</a>
-      <a href="#education" class="menubar-item menubar-hide-mobile">Education</a>
+      <a href="#projects" class="menubar-item">Projects</a>
+      <a href="#skills" class="menubar-item">Skills</a>
+      <a href="#education" class="menubar-item">Education</a>
     </div>
     <div class="menubar-right">
       
-      <a href="mailto:gargnabhit@gmail.com" class="menubar-item">Contact</a>
+      <a href="mailto:contact.nabhitgarg@gmail.com" class="menubar-item">Contact</a>
     </div>
   </nav>
 
@@ -629,7 +688,7 @@
           <a href="https://tictactoe-bynabhit.vercel.app/" target="_blank" rel="noopener noreferrer" class="edu-box">
             <div class="edu-header">
               <span class="school-name">Tic-Tac-Toe Game</span>
-              <span class="badge active">Live</span>
+              <span class="badge">Live</span>
             </div>
             <div class="degree-row">
               <span class="degree-text">2-Player &amp; Single player game built around C logic</span>
@@ -640,7 +699,7 @@
           <a href="https://portfolio-nabhitgarg.vercel.app/" target="_blank" rel="noopener noreferrer" class="edu-box">
             <div class="edu-header">
               <span class="school-name">Personal Portfolio</span>
-              <span class="badge active">Live</span>
+              <span class="badge">Live</span>
             </div>
             <div class="degree-row">
               <span class="degree-text">Responsive HTML &amp; CSS portfolio hosted on Vercel</span>
@@ -661,7 +720,7 @@
           <div class="skill-group">
             <div class="skill-group-title">Programming Languages</div>
             <div class="skill-pills">
-              <span class="skill-pill highlight">C</span>
+              <span class="skill-pill">C</span>
             </div>
           </div>
 
@@ -677,8 +736,8 @@
           <div class="skill-group">
             <div class="skill-group-title">Currently Learning</div>
             <div class="skill-pills">
-              <span class="skill-pill learning">C</span>
-              <span class="skill-pill learning">Problem Solving</span>
+              <span class="skill-pill">Data Structures</span>
+              <span class="skill-pill">Problem Solving</span>
             </div>
           </div>
         </div>
@@ -711,7 +770,7 @@
           <div class="edu-box">
             <div class="edu-header">
               <span class="school-name">Manipal University Jaipur</span>
-              <span class="badge active">2026 – 2030</span>
+              <span class="badge">2026 – 2030</span>
             </div>
             <div class="degree-row">
               <span class="degree-text">B.Tech in Computer Science &amp; Engineering</span>
@@ -768,29 +827,22 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2 class="section-title">Achievements</h2>
-        <div class="achievement-box">
-          <div class="ach-header">School Football Team</div>
-          <p class="ach-desc">
-            Represented the school football team and won both Inter-Podar and District-level championship titles with the team.
-          </p>
-          <div class="ach-tags">
-            <span class="ach-tag">Inter-Podar Champions</span>
-            <span class="ach-tag">District Level Winners</span>
-          </div>
-        </div>
-      </section>
+      
 
       <section class="panel">
         <h2 class="section-title">Let's Connect</h2>
-        <a href="mailto:gargnabhit@gmail.com" class="profile-btn">
+        <div class="connect-row">
+
+        <a href="mailto:contact.nabhitgarg@gmail.com" class="profile-btn">
           <span class="btn-left">
             <span class="platform-dot mail-dot"></span>
-            <span>gargnabhit@gmail.com</span>
+            <span>contact.nabhitgarg@gmail.com</span>
           </span>
           <span class="click-hint">↗</span>
         </a>
+          <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy email address">Copy</button>
+        </div>
+
       </section>
     </main>
   </div>
@@ -843,6 +895,19 @@
         panel.classList.remove('is-glaring');
       });
     });
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('contact.nabhitgarg@gmail.com').then(() => {
+          copyEmailBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyEmailBtn.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+    }
+
   </script>
 </body>
 </html>
