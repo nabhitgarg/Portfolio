@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="IrQX4IaNtTIoMh0-qta3k36j2Z3y9ecbw9EZSJkRjAI" />
-  <title>Nabhit Garg — Computer Science Student & Developer</title>
+  <title>Nabhit Garg — Portfolio</title>
   <meta name="description" content="Official portfolio of Nabhit Garg, first-year B.Tech Computer Science student at Manipal University Jaipur. Explore C programming projects, skills, certifications, and coding profiles.">
   <meta name="keywords" content="Nabhit Garg, Nabhit Garg portfolio, Manipal University Jaipur, Computer Science, C programming, Vercel">
   <meta name="author" content="Nabhit Garg">
@@ -446,9 +446,12 @@
       .os-menubar { padding: 0 12px; }
       .menubar-nav { gap: 10px; }
       .menubar-item { font-size: 0.72rem; }
-
+Body   .connect-row { gap: 8px; justify-content: space-between; align-items: center; }
+  .connect-row .btn-left { min-width: 0; overflow: hidden; }
+  .connect-row .btn-left span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy-email-btn { flex-shrink: 0; }
     }
-
+@media (max-width: 480px) { .connect-row .profile-btn, .copy-email-btn { font-size: 0.85rem; } }
     .profile-btn {
       display: flex;
       align-items: center;
