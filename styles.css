@@ -251,23 +251,13 @@ button {
 }
 
 .section {
-  margin-top: 112px;
+  margin-top: 96px;
 }
 
 .section-header {
-  padding-bottom: 18px;
-  margin-bottom: 26px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.075);
-}
-
-.section-index {
-  display: inline-block;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  margin-bottom: 7px;
 }
 
 .section-title {
@@ -856,6 +846,7 @@ button.card:hover .card-link,
   letter-spacing: -0.03em;
   color: #fff;
   margin-bottom: 6px;
+  line-height: 1.2;
 }
 
 .contact-copy p {
