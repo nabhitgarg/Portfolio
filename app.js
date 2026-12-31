@@ -71,14 +71,16 @@
   }, { passive: true });
   onScroll();
 
-  // Mouse-tracking spotlight border glow + soft interior sheen on all interactive cards
-  document.querySelectorAll(".spot-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  // Mouse-tracking spotlight border glow + soft interior sheen (fine pointers only for smooth mobile scroll)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".spot-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
     });
-  });
+  }
 
   // Smooth scroll reveals
   const reveals = document.querySelectorAll(".reveal");
