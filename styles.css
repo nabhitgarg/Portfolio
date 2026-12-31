@@ -6,26 +6,26 @@
    ========================================================================= */
 
 :root {
-  --bg: #06070a;
-  --card-bg: rgba(14, 17, 24, 0.66);
-  --card-bg-quiet: rgba(12, 14, 20, 0.5);
-  --card-bg-hover: rgba(18, 22, 32, 0.8);
+  --bg: #05060a;
+  --card-bg: rgba(16, 18, 24, 0.68);
+  --card-bg-quiet: rgba(13, 14, 19, 0.52);
+  --card-bg-hover: rgba(24, 26, 34, 0.84);
 
-  --border: rgba(255, 255, 255, 0.07);
-  --accent: #7dd3fc;
-  --accent-rgb: 125, 211, 252;
-  --indigo-rgb: 129, 140, 248;
-  --accent-soft: rgba(125, 211, 252, 0.1);
-  --accent-border: rgba(125, 211, 252, 0.28);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #e4e7ed;
+  --accent-rgb: 228, 231, 237;
+  --indigo-rgb: 148, 163, 184;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.24);
 
-  --text: #f3f5f8;
-  --text-soft: #b8c0ce;
-  --muted: #7b8494;
+  --text: #f6f7f9;
+  --text-soft: #c1c6d0;
+  --muted: #848b98;
 
-  --r-card: 12px;
-  --r-btn: 9px;
-  --r-tag: 6px;
-  --max-w: 1000px;
+  --r-card: 26px;
+  --r-btn: 999px;
+  --r-tag: 999px;
+  --max-w: 1080px;
 }
 
 *,
@@ -81,24 +81,24 @@ button {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 500px at 50% -110px, rgba(var(--accent-rgb), 0.18), transparent 64%),
-    radial-gradient(ellipse 46% 400px at 78% 12%, rgba(var(--indigo-rgb), 0.16), transparent 68%),
-    radial-gradient(ellipse 38% 340px at 18% 20%, rgba(56, 189, 248, 0.09), transparent 70%);
+    radial-gradient(ellipse 68% 500px at 50% -110px, rgba(255, 255, 255, 0.14), transparent 64%),
+    radial-gradient(ellipse 46% 400px at 78% 12%, rgba(148, 163, 184, 0.11), transparent 68%),
+    radial-gradient(ellipse 38% 340px at 18% 20%, rgba(226, 232, 240, 0.07), transparent 70%);
 }
 
 .bg-glow-mid {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 55% 420px at 22% 56%, rgba(var(--indigo-rgb), 0.085), transparent 72%),
-    radial-gradient(ellipse 50% 380px at 80% 62%, rgba(var(--accent-rgb), 0.07), transparent 72%);
+    radial-gradient(ellipse 55% 420px at 22% 56%, rgba(148, 163, 184, 0.07), transparent 72%),
+    radial-gradient(ellipse 50% 380px at 80% 62%, rgba(255, 255, 255, 0.055), transparent 72%);
 }
 
 .bg-glow-low {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 62% 380px at 50% 96%, rgba(var(--accent-rgb), 0.1), transparent 72%);
+    radial-gradient(ellipse 62% 380px at 50% 96%, rgba(226, 232, 240, 0.08), transparent 72%);
 }
 
 .bg-dots {
@@ -138,37 +138,56 @@ button {
 }
 
 /* =========================================================================
-   Header (Smoked-Glass Sticky Bar)
+   Header (Floating Oval Smoked-Glass Island Bar)
    ========================================================================= */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
   z-index: 40;
-  background: rgba(6, 7, 10, 0.68);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-
-.site-header.scrolled {
-  background: rgba(6, 7, 10, 0.86);
-  border-bottom-color: rgba(255, 255, 255, 0.11);
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
 }
 
 .header-inner {
+  pointer-events: auto;
+  width: 100%;
   max-width: var(--max-w);
-  height: 62px;
-  margin: 0 auto;
-  padding: 0 24px;
+  height: 54px;
+  padding: 0 10px 0 22px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+
+  background: rgba(10, 12, 18, 0.58);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.site-header.scrolled .header-inner {
+  background: rgba(10, 12, 18, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+  border-top-color: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .brand {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #fff;
@@ -176,18 +195,40 @@ button {
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 4px;
+}
+
+/* Silky sliding glass active pill */
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.84rem;
+  z-index: 1;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--muted);
-  padding: 4px 0;
-  transition: color 0.18s ease;
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: color 0.28s ease;
   white-space: nowrap;
 }
 
@@ -196,30 +237,8 @@ button {
   color: #fff;
 }
 
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1.5px;
-  background: linear-gradient(90deg, rgba(var(--indigo-rgb), 0.8), var(--accent));
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.7);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-link.active::after {
-  transform: scaleX(1);
-}
-
 .nav-contact {
-  color: var(--accent);
-}
-
-.nav-contact:hover {
-  color: #bae6fd;
+  margin-left: 0;
 }
 
 /* =========================================================================
@@ -228,35 +247,35 @@ button {
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 96px 24px 88px;
+  padding: 148px 28px 96px;
 }
 
 .section {
-  margin-top: 96px;
+  margin-top: 112px;
 }
 
 .section-header {
-  padding-bottom: 16px;
-  margin-bottom: 24px;
+  padding-bottom: 18px;
+  margin-bottom: 26px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.075);
 }
 
 .section-index {
   display: inline-block;
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .section-title {
-  font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 /* Fast smooth scroll reveal */
@@ -276,16 +295,16 @@ button {
    Hero (Simple Single-Column Left-Aligned Display)
    ========================================================================= */
 .hero {
-  max-width: 760px;
-  padding: 28px 0 18px;
+  max-width: 820px;
+  padding: 36px 0 24px;
 }
 
 .hero-name {
-  font-size: clamp(3.4rem, 8.6vw, 5.8rem);
+  font-size: clamp(3.1rem, 9.6vw, 6.9rem);
   font-weight: 700;
-  letter-spacing: -0.048em;
-  line-height: 1.02;
-  margin-bottom: 24px;
+  letter-spacing: -0.05em;
+  line-height: 1.01;
+  margin-bottom: 26px;
   padding-bottom: 0.14em;
   background: linear-gradient(180deg, #ffffff 18%, #dce3ee 58%, #8f99ab 100%);
   -webkit-background-clip: text;
@@ -294,11 +313,11 @@ button {
 }
 
 .hero-bio {
-  max-width: 600px;
-  font-size: clamp(1.02rem, 1.55vw, 1.15rem);
+  max-width: 640px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.66;
   color: var(--text-soft);
-  margin-bottom: 34px;
+  margin-bottom: 36px;
 }
 
 .hero-actions {
@@ -323,16 +342,16 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #f8fafc 0%, #dce7f3 100%);
-  color: #06070a;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 12px 32px rgba(var(--accent-rgb), 0.18);
+  background: linear-gradient(180deg, #ffffff 0%, #d9dde5 100%);
+  color: #05060a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 12px 32px rgba(255, 255, 255, 0.12);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 14px 38px rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65),
+    0 14px 38px rgba(255, 255, 255, 0.22);
 }
 
 .btn-secondary {
@@ -351,41 +370,44 @@ button {
 }
 
 /* =========================================================================
-   Smoked-Glass Card System (via-white/20 Top Reflection + Spotlight BORDER)
+   Heavy Beveled Smoked-Glass Panel System (Backup Curves + Spotlight Rim)
    ========================================================================= */
 .card {
   position: relative;
   display: block;
   width: 100%;
   text-align: left;
-  padding: 26px;
+  padding: 30px;
   border-radius: var(--r-card);
-  background: var(--card-bg);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid var(--border);
+  background: rgba(16, 18, 25, 0.56);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.32);
   box-shadow:
-    0 18px 46px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 26px 64px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -18px 36px rgba(0, 0, 0, 0.24);
   overflow: hidden;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.22s ease,
-    box-shadow 0.24s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
-/* Crisp top-edge light reflection (Linear / Vercel style: via-white/20) */
+/* Crisp top-edge light reflection across the curved bezel */
 .card::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 16px;
+  right: 16px;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.24) 36%,
-    rgba(var(--accent-rgb), 0.28) 54%,
+    rgba(255, 255, 255, 0.34) 45%,
+    rgba(255, 255, 255, 0.14) 70%,
     transparent 100%
   );
   pointer-events: none;
@@ -393,20 +415,28 @@ button {
 }
 
 .card.is-static {
-  background: var(--card-bg-quiet);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+  background: rgba(14, 16, 22, 0.36);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -14px 28px rgba(0, 0, 0, 0.2);
 }
 
 a.card:hover,
 button.card:hover {
-  background: var(--card-bg-hover);
-  transform: translateY(-2px);
+  background: rgba(22, 25, 34, 0.72);
+  border-color: rgba(255, 255, 255, 0.32);
+  border-top-color: rgba(255, 255, 255, 0.58);
+  transform: translateY(-3px);
   box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.6),
-    0 0 32px rgba(var(--accent-rgb), 0.09);
+    0 34px 76px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -18px 36px rgba(0, 0, 0, 0.26);
 }
 
-/* Real mouse-tracking 1px spotlight BORDER glow */
+/* Mouse-tracking 1px spotlight border glow following the 26px curves */
 .card-rim {
   position: absolute;
   inset: 0;
@@ -414,11 +444,11 @@ button.card:hover {
   padding: 1px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s ease;
   background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(var(--accent-rgb), 0.9),
-    rgba(var(--indigo-rgb), 0.45) 38%,
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.85),
+    rgba(200, 210, 225, 0.35) 38%,
     transparent 70%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -427,19 +457,19 @@ button.card:hover {
   z-index: 2;
 }
 
-/* Faint interior radial sheen */
+/* Soft chrome interior specular sheen */
 .card-sheen {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.35s ease;
   background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(var(--accent-rgb), 0.095),
-    rgba(var(--indigo-rgb), 0.03) 40%,
-    transparent 72%
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.13),
+    rgba(180, 210, 255, 0.035) 38%,
+    transparent 70%
   );
   z-index: 0;
 }
@@ -497,8 +527,8 @@ button.card:hover {
 a.card:hover .card-link,
 button.card:hover .card-link,
 .card-link:hover {
-  color: #bae6fd;
-  border-bottom-color: rgba(var(--accent-rgb), 0.75);
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
 /* =========================================================================
@@ -546,18 +576,18 @@ button.card:hover .card-link,
 /* Smoked-glass Tic-Tac-Toe visual grid graphic */
 .ttt-art {
   position: relative;
-  width: 184px;
-  height: 184px;
+  width: 192px;
+  height: 192px;
   margin-left: auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  padding: 13px;
-  border-radius: 11px;
-  background: rgba(6, 8, 12, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top-color: rgba(255, 255, 255, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px rgba(0, 0, 0, 0.45);
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(6, 8, 13, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.48);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
@@ -569,7 +599,7 @@ button.card:hover .card-link,
 .ttt-cell {
   display: grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 1.25rem;
@@ -671,15 +701,16 @@ button.card:hover .card-link,
 }
 
 .profile-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 9px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
   color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -691,15 +722,15 @@ button.card:hover .card-link,
 }
 
 .profile-lc:hover .profile-icon {
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.38);
-  background: rgba(251, 191, 36, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .profile-cc:hover .profile-icon {
-  color: #7dd3fc;
-  border-color: rgba(125, 211, 252, 0.42);
-  background: rgba(125, 211, 252, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .profile-info {
@@ -865,9 +896,9 @@ button.card:hover .card-link,
 }
 
 .copy-btn {
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
   color: #fff;
@@ -1050,25 +1081,49 @@ button.card:hover .card-link,
 }
 
 @media (max-width: 600px) {
+  .site-header {
+    top: 12px;
+    padding: 0 12px;
+  }
+
   .header-inner {
     height: auto;
-    min-height: 56px;
-    padding: 12px 18px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 22px;
     flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: 8px 12px;
   }
 
   .nav {
-    gap: 14px;
+    gap: 4px;
     flex-wrap: wrap;
   }
 
   .nav-link {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+  }
+
+  .nav-contact {
+    margin-left: 0;
+  }
+
+  .nav-pill {
+    display: none;
+  }
+
+  .nav-link.active {
+    background: rgba(255, 255, 255, 0.11);
   }
 
   .container {
-    padding: 58px 18px 64px;
+    padding: 132px 18px 64px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 22px;
   }
 
   .section {

@@ -1,18 +1,38 @@
 (function () {
   const EMAIL = "contact.nabhitgarg@gmail.com";
 
-  // Sticky header depth, scroll progress line & deterministic active nav scrollspy
+  // Sticky header depth, scroll progress line & silky sliding nav pill scrollspy
   const header = document.getElementById("site-header");
   const progress = document.getElementById("scroll-progress");
+  const navPill = document.getElementById("nav-pill");
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = ["projects", "skills", "education", "certifications", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  let currentSec = "";
+
+  function moveNavPill(activeLink) {
+    if (!navPill) return;
+    if (!activeLink || window.innerWidth <= 600) {
+      navPill.style.opacity = "0";
+      return;
+    }
+    navPill.style.width = `${activeLink.offsetWidth}px`;
+    navPill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+    navPill.style.opacity = "1";
+  }
+
   function setActiveNav(id) {
+    if (id === currentSec && navPill && navPill.style.opacity !== "") return;
+    currentSec = id;
+    let activeEl = null;
     navLinks.forEach((link) => {
-      link.classList.toggle("active", link.dataset.sec === id);
+      const isMatch = link.dataset.sec === id;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) activeEl = link;
     });
+    moveNavPill(activeEl);
   }
 
   function updateActiveSection() {
@@ -34,17 +54,27 @@
     setActiveNav(current);
   }
 
+  let ticking = false;
   function onScroll() {
-    const y = window.scrollY;
-    if (header) header.classList.toggle("scrolled", y > 18);
-    if (progress) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      progress.style.width = `${Math.min(100, (y / max) * 100).toFixed(2)}%`;
-    }
-    updateActiveSection();
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      if (header) header.classList.toggle("scrolled", y > 18);
+      if (progress) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progress.style.width = `${Math.min(100, (y / max) * 100).toFixed(2)}%`;
+      }
+      updateActiveSection();
+      ticking = false;
+    });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", updateActiveSection, { passive: true });
+  window.addEventListener("resize", () => {
+    const activeEl = document.querySelector(".nav-link.active");
+    moveNavPill(activeEl);
+    updateActiveSection();
+  }, { passive: true });
   onScroll();
 
   // Mouse-tracking spotlight border glow + soft interior sheen on all interactive cards
