@@ -1,9 +1,8 @@
 (function () {
   const EMAIL = "contact.nabhitgarg@gmail.com";
 
-  // Sticky header depth, scroll progress line & silky sliding nav pill scrollspy
+  // Sticky header depth & silky sliding nav pill scrollspy
   const header = document.getElementById("site-header");
-  const progress = document.getElementById("scroll-progress");
   const navPill = document.getElementById("nav-pill");
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = ["projects", "skills", "education", "certifications", "contact"]
@@ -59,12 +58,7 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (header) header.classList.toggle("scrolled", y > 18);
-      if (progress) {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        progress.style.width = `${Math.min(100, (y / max) * 100).toFixed(2)}%`;
-      }
+      if (header) header.classList.toggle("scrolled", window.scrollY > 18);
       updateActiveSection();
       ticking = false;
     });
