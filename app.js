@@ -1,0 +1,135 @@
+(function () {
+  const EMAIL = "contact.nabhitgarg@gmail.com";
+
+  // Sticky header depth, scroll progress line & deterministic active nav scrollspy
+  const header = document.getElementById("site-header");
+  const progress = document.getElementById("scroll-progress");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = ["projects", "skills", "education", "certifications", "contact"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.dataset.sec === id);
+    });
+  }
+
+  function updateActiveSection() {
+    if (!sections.length) return;
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40;
+
+    if (atBottom) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+
+    const triggerY = window.scrollY + window.innerHeight * 0.3;
+    let current = "";
+    for (const sec of sections) {
+      if (sec.offsetTop <= triggerY) current = sec.id;
+    }
+    setActiveNav(current);
+  }
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("scrolled", y > 18);
+    if (progress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progress.style.width = `${Math.min(100, (y / max) * 100).toFixed(2)}%`;
+    }
+    updateActiveSection();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateActiveSection, { passive: true });
+  onScroll();
+
+  // Mouse-tracking spotlight border glow + soft interior sheen on all interactive cards
+  document.querySelectorAll(".spot-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Smooth scroll reveals
+  const reveals = document.querySelectorAll(".reveal");
+  const revObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  reveals.forEach((el) => revObs.observe(el));
+
+  // Inline email copy button -> "Copied!"
+  const copyBtn = document.getElementById("copy-email");
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+  let resetTimer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = EMAIL;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      copyBtn.textContent = "Copied!";
+      copyBtn.classList.add("copied");
+      showToast("Email copied");
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove("copied");
+      }, 1900);
+    });
+  }
+
+  // Podar highlights modal
+  const modal = document.getElementById("podar-modal");
+  const openPodar = document.getElementById("open-podar");
+  const closePodar = document.getElementById("close-podar");
+
+  function setModal(open) {
+    if (!modal) return;
+    modal.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open && closePodar) closePodar.focus();
+  }
+
+  if (openPodar) openPodar.addEventListener("click", () => setModal(true));
+  if (closePodar) closePodar.addEventListener("click", () => setModal(false));
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) setModal(false);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) setModal(false);
+  });
+})();

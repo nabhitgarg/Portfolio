@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="IrQX4IaNtTIoMh0-qta3k36j2Z3y9ecbw9EZSJkRjAI" />
   <title>Nabhit Garg — Portfolio</title>
+  <meta name="description" content="Official portfolio of Nabhit Garg, first-year B.Tech Computer Science student at Manipal University Jaipur. Explore C programming projects, skills, certifications, and coding profiles." />
+  <meta name="keywords" content="Nabhit Garg, Nabhit Garg portfolio, Manipal University Jaipur, Computer Science, C programming, Vercel" />
+  <meta name="author" content="Nabhit Garg" />
+  <meta name="theme-color" content="#06070a" />
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="description" content="Official portfolio of Nabhit Garg, first-year B.Tech Computer Science student at Manipal University Jaipur. Explore C programming projects, skills, certifications, and coding profiles.">
-  <meta name="keywords" content="Nabhit Garg, Nabhit Garg portfolio, Manipal University Jaipur, Computer Science, C programming, Vercel">
-  <meta name="author" content="Nabhit Garg">
-  <link rel="canonical" href="https://portfolio-nabhitgarg.vercel.app/">
-  <meta property="og:title" content="Nabhit Garg — Portfolio">
-  <meta property="og:description" content="First-year Computer Science student at Manipal University Jaipur exploring core systems, logic, and problem-solving through C.">
-  <meta property="og:url" content="https://portfolio-nabhitgarg.vercel.app/">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://portfolio-nabhitgarg.vercel.app/" />
+
+  <meta property="og:title" content="Nabhit Garg — Portfolio" />
+  <meta property="og:description" content="First-year CSE student at Manipal University Jaipur. Learning C, data structures, and how software actually works under the hood by building small projects." />
+  <meta property="og:url" content="https://portfolio-nabhitgarg.vercel.app/" />
+  <meta property="og:type" content="website" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,886 +37,337 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 56px;
-       overscroll-behavior-y: none;
-   }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    @keyframes orbFloat1 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, -30px) scale(1.1); }
-    }
-
-    @keyframes orbFloat2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-35px, 25px) scale(1.08); }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .hero {
-      animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .bento-grid .panel {
-      animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .bento-grid .panel:nth-child(1) { animation-delay: 0.06s; }
-    .bento-grid .panel:nth-child(2) { animation-delay: 0.12s; }
-    .bento-grid .panel:nth-child(3) { animation-delay: 0.18s; }
-    .bento-grid .panel:nth-child(4) { animation-delay: 0.24s; }
-    .bento-grid .panel:nth-child(5) { animation-delay: 0.30s; }
-    .bento-grid .panel:nth-child(6) { animation-delay: 0.36s; }
-    
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #050811;
-      color: #f8fafc;
-      min-height: 100vh;
-      padding: 76px 24px 56px;
-      overflow-x: hidden;
-      position: relative;
-       overscroll-behavior-y: none;
-   }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: -80px;
-       bottom: -80px;
-       left: 0;
-       right: 0;
-   z-index: -1;
-      background: linear-gradient(rgba(5, 8, 17, 0.24), rgba(5, 8, 17, 0.42)),
-                  url('bg.jpeg') center/cover no-repeat;
-      pointer-events: none;
-    }
-
-
-    /* 3. Subtle Noise / Grain Overlay */
-    .noise-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
-    /* 1A. Top macOS-Style Status Bar */
-    .os-menubar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 32px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 18px;
-      background: rgba(5, 8, 17, 0.55);
-      backdrop-filter: blur(14px) saturate(180%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: rgba(248, 250, 252, 0.9);
-    }
-
-    .menubar-left, .menubar-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .menubar-brand {
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-    }
-
-    .menubar-item {
-      color: rgba(241, 245, 249, 0.78);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .menubar-item:hover {
-      color: #38bdf8;
-    }
-
-    
-
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .orb-1 {
-      position: absolute;
-      top: -10%;
-      left: 10%;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
-      filter: blur(60px);
-      animation: orbFloat1 12s ease-in-out infinite;
-    }
-
-    .orb-2 {
-      position: absolute;
-      bottom: -10%;
-      right: 8%;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(148, 163, 184, 0.09), transparent 70%);
-      filter: blur(70px);
-      animation: orbFloat2 15s ease-in-out infinite;
-    }
-
-    .orb-3 {
-      position: absolute;
-      top: 40%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
-      filter: blur(80px);
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin: 0 auto;
-      opacity: 1;
-    }
-
-    .hero {
-      padding-bottom: 30px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 26px;
-    }
-
-    
-
-    
-
-    h1 {
-      font-size: 2.85rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      background: linear-gradient(180deg, #ffffff 25%, rgba(255, 255, 255, 0.78) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      color: rgba(241, 245, 249, 0.88);
-      font-size: 1.02rem;
-      font-weight: 400;
-      line-height: 1.6;
-      max-width: 650px;
-    }
-
-    .bento-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .panel {
-      position: relative;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(255, 255, 255, 0.05) 100%);
-      backdrop-filter: blur(8px) saturate(210%) contrast(1.08);
-      -webkit-backdrop-filter: blur(8px) saturate(210%) contrast(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top: 1px solid rgba(255, 255, 255, 0.55);
-      border-left: 1px solid rgba(224, 242, 254, 0.35);
-      border-radius: 30px;
-      padding: 26px;
-      box-shadow: 0 26px 50px -12px rgba(0, 0, 0, 0.72), inset 0 1.5px 2px rgba(255, 255, 255, 0.85), inset 2px 2px 6px rgba(125, 211, 252, 0.22), inset -2px -2px 6px rgba(167, 139, 250, 0.18), inset 0 -3px 6px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .panel:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), inset 0 1.5px 2px rgba(255, 255, 255, 0.9), inset 2px 2px 8px rgba(125, 211, 252, 0.28), inset -2px -2px 8px rgba(167, 139, 250, 0.22), inset 0 -3px 6px rgba(0, 0, 0, 0.55);
-    }
-
-    .panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.14),
-        rgba(125, 211, 252, 0.06) 40%,
-        transparent 70%
-      );
-    }
-
-    .panel:hover::before {
-      opacity: 1;
-    }
-
-    .panel.is-glaring::before {
-      opacity: 1;
-    }
-
-    .panel, .edu-box, .profile-btn, .skill-group, .achievement-box, .skill-pill, .menubar-item {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-
-
-    .section-title {
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      color: rgba(241, 245, 249, 0.78);
-      margin-bottom: 16px;
-    }
-
-    .timeline, .skills-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* 2. Interactive Micro-Transitions (Tactile Hover Lift + Specular Glow) */
-    .edu-box, .profile-btn, .skill-group, .achievement-box {
-      display: block;
-      text-decoration: none;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0%, rgba(5, 8, 17, 0.22) 60%, rgba(255, 255, 255, 0.03) 100%);
-      backdrop-filter: blur(4px) saturate(180%);
-      -webkit-backdrop-filter: blur(4px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-top: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 20px;
-      padding: 17px 19px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
-    }
-
-    .edu-box:hover, .profile-btn:hover, .skill-group:hover, .achievement-box:hover {
-      transform: translateY(-3px) scale(1.01);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(5, 8, 17, 0.22) 55%, rgba(56, 189, 248, 0.12) 100%);
-      border-color: rgba(125, 211, 252, 0.45);
-      border-top-color: rgba(255, 255, 255, 0.7);
-      box-shadow: 0 18px 36px -8px rgba(56, 189, 248, 0.34), 0 0 0 1px rgba(125, 211, 252, 0.18), inset 0 1.5px 2px rgba(255, 255, 255, 0.72), inset 1.5px 1.5px 6px rgba(125, 211, 252, 0.25), inset 0 -2.5px 5px rgba(0, 0, 0, 0.4);
-    }
-
-    .edu-box:active, .profile-btn:active {
-      transform: translateY(-1px) scale(0.995);
-    }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .school-name {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
-
-    .badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 1px solid rgba(255, 255, 255, 0.38);
-      color: #f1f5f9;
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
-    }
-
-    
-
-    .degree-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .degree-text {
-      font-size: 0.9rem;
-      color: rgba(241, 245, 249, 0.82);
-    }
-
-    .click-hint {
-      font-size: 0.78rem;
-      color: #7dd3fc;
-      font-weight: 600;
-      opacity: 0.92;
-      transition: all 0.2s ease;
-    }
-
-    .edu-box:hover .click-hint, .profile-btn:hover .click-hint {
-      opacity: 1;
-      transform: translateX(3px);
-    }
-
-    .skill-group-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: rgba(241, 245, 249, 0.75);
-      margin-bottom: 10px;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .skill-pill {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 1px solid rgba(255, 255, 255, 0.4);
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.5), inset 0 -1px 2px rgba(0, 0, 0, 0.3);
-      padding: 6px 13px;
-      border-radius: 999px;
-      transition: all 0.22s ease;
-    }
-
-    .skill-pill:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.5);
-      box-shadow: 0 6px 14px rgba(56, 189, 248, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.75);
-    }
-
-    
-
-    .profiles-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    
-
-    @media (max-width: 600px) {
-      body { padding: 64px 16px 40px; }
-      .panel { padding: 20px; border-radius: 26px; }
-      .profiles-list { grid-template-columns: 1fr; }
-      h1 { font-size: 2.15rem; }
-      .os-menubar { padding: 0 12px; }
-      .menubar-nav { gap: 10px; }
-      .menubar-item { font-size: 0.72rem; }
-Body   .connect-row { gap: 8px; justify-content: space-between; align-items: center; }
-  .connect-row .btn-left { min-width: 0; overflow: hidden; }
-  .connect-row .btn-left span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .copy-email-btn { flex-shrink: 0; }
-    }
-@media (max-width: 480px) { .connect-row .profile-btn, .copy-email-btn { font-size: 0.85rem; } }
-    .profile-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 18px;
-      color: #ffffff;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .btn-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .platform-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .lc-dot { background-color: #ffa116; box-shadow: 0 0 10px rgba(255, 161, 22, 0.85); }
-    .cc-dot { background-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.85); }
-    .mail-dot { background-color: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.85); }
-    .connect-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .connect-row .profile-btn {
-      flex: 1;
-      min-width: 0;
-    }
-    .copy-email-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 15px 16px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(5, 8, 17, 0.25) 60%, rgba(255, 255, 255, 0.04) 100%);
-      backdrop-filter: blur(4px) saturate(180%);
-      -webkit-backdrop-filter: blur(4px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      color: #f8fafc;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.32);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .copy-email-btn:hover {
-      transform: translateY(-3px) scale(1.01);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(5, 8, 17, 0.22) 55%, rgba(56, 189, 248, 0.14) 100%);
-      border-color: rgba(125, 211, 252, 0.45);
-      border-top-color: rgba(255, 255, 255, 0.7);
-      box-shadow: 0 18px 36px -8px rgba(56, 189, 248, 0.34), inset 0 1.5px 2px rgba(255, 255, 255, 0.72);
-    }
-    .copy-email-btn:active {
-      transform: translateY(-1px) scale(0.995);
-    }
-
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 6, 14, 0.72);
-      backdrop-filter: blur(14px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 100;
-    }
-
-    .modal-overlay:target {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .backdrop-close {
-      position: absolute;
-      inset: 0;
-      cursor: default;
-    }
-
-    .modal-card {
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(15, 23, 42, 0.82));
-      backdrop-filter: blur(14px) saturate(200%);
-      -webkit-backdrop-filter: blur(14px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 28px;
-      padding: 28px 24px;
-      max-width: 440px;
-      width: 100%;
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1.5px 2px rgba(255, 255, 255, 0.75), inset 2px 2px 6px rgba(125, 211, 252, 0.18), inset -2px -2px 6px rgba(167, 139, 250, 0.15), inset 0 -2px 5px rgba(0, 0, 0, 0.4);
-      transform: translateY(16px) scale(0.97);
-      transition: transform 0.25s ease;
-    }
-
-    .modal-overlay:target .modal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .modal-sub {
-      font-size: 0.85rem;
-      color: #7dd3fc;
-      font-weight: 500;
-    }
-
-    .close-btn {
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f1f5f9;
-      width: 32px;
-      height: 32px;
-      border-radius: 12px;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
-    }
-
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    .modal-divider {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.14);
-      margin: 18px 0;
-    }
-
-    .ach-header {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .ach-desc {
-      font-size: 0.88rem;
-      color: rgba(241, 245, 249, 0.85);
-      line-height: 1.55;
-    }
-
-    .ach-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .ach-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.05));
-      border: 1px solid rgba(125, 211, 252, 0.42);
-      border-top: 1px solid rgba(186, 230, 253, 0.65);
-      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
-      color: #e0f2fe;
-      padding: 4px 11px;
-      border-radius: 999px;
-      transition: all 0.22s ease;
-    }
-
-    .ach-tag:hover {
-      transform: translateY(-2px);
-      border-color: rgba(125, 211, 252, 0.85);
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
-  <!-- 3. Subtle Noise / Grain Overlay -->
-  <div class="noise-overlay"></div>
-
-  <!-- 1A. Top macOS-Style Status Bar -->
-  <nav class="os-menubar" aria-label="Portfolio Menu Bar">
-    <div class="menubar-left">
-      <span class="menubar-brand"> </span>
-      <a href="#projects" class="menubar-item">Projects</a>
-      <a href="#skills" class="menubar-item">Skills</a>
-      <a href="#education" class="menubar-item">Education</a>
-    </div>
-    <div class="menubar-right">
-      
-      <a href="mailto:contact.nabhitgarg@gmail.com" class="menubar-item">Contact</a>
-    </div>
-  </nav>
-
-  <div class="ambient-bg">
-    <div class="orb-1"></div>
-    <div class="orb-2"></div>
-    <div class="orb-3"></div>
+  <!-- Deep obsidian atmosphere: steel-blue / indigo radial glows + masked dot grid + faint grain -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-glow-hero"></div>
+    <div class="bg-glow-mid"></div>
+    <div class="bg-glow-low"></div>
+    <div class="bg-dots"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-vignette"></div>
   </div>
 
-  <div class="container">
-    <header class="hero">
-      
-      <h1>Nabhit Garg</h1>
-      <p class="subtitle">
-        First-year Computer Science student at Manipal University Jaipur exploring core systems, logic, and problem-solving through C. Always eager to build, break things, and learn new technologies.
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sleek Smoked-Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">Nabhit Garg</a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link" data-sec="projects">Projects</a>
+        <a href="#skills" class="nav-link" data-sec="skills">Stack</a>
+        <a href="#education" class="nav-link" data-sec="education">Education</a>
+        <a href="#certifications" class="nav-link" data-sec="certifications">Certs</a>
+        <a href="#contact" class="nav-link nav-contact" data-sec="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <h1 class="hero-name">Nabhit Garg</h1>
+
+      <p class="hero-bio">
+        First-year CSE student at Manipal University Jaipur. Learning C, data structures, and how software actually works under the hood by building small projects.
       </p>
-    </header>
 
-    <main class="bento-grid">
-      <section id="projects" class="panel">
-        <h2 class="section-title">Projects</h2>
-        <div class="timeline">
-          <a href="https://tictactoe-bynabhit.vercel.app/" target="_blank" rel="noopener noreferrer" class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">Tic-Tac-Toe Game</span>
-              <span class="badge">Live</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">2-Player &amp; Single player game built around C logic</span>
-              <span class="click-hint">Play ↗</span>
-            </div>
-          </a>
-
-          <a href="https://portfolio-nabhitgarg.vercel.app/" target="_blank" rel="noopener noreferrer" class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">Personal Portfolio</span>
-              <span class="badge">Live</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">Responsive HTML &amp; CSS portfolio hosted on Vercel</span>
-              <span class="click-hint">Source ↗</span>
-            </div>
-          </a>
-
-          <a href="https://github.com/nabhitgarg" target="_blank" rel="noopener noreferrer" class="profile-btn">
-            <span>Explore More on GitHub (@nabhitgarg)</span>
-            <span class="click-hint">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="skills" class="panel">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-group">
-            <div class="skill-group-title">Programming Languages</div>
-            <div class="skill-pills">
-              <span class="skill-pill">C</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Tools &amp; Platforms</div>
-            <div class="skill-pills">
-              <span class="skill-pill">Git</span>
-              <span class="skill-pill">GitHub</span>
-              <span class="skill-pill">Vercel</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Currently Learning</div>
-            <div class="skill-pills">
-              <span class="skill-pill">Data Structures</span>
-              <span class="skill-pill">Problem Solving</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="section-title">Coding Profiles</h2>
-        <div class="profiles-list">
-          <a href="https://leetcode.com/u/nabhit/" target="_blank" rel="noopener noreferrer" class="profile-btn">
-            <span class="btn-left">
-              <span class="platform-dot lc-dot"></span>
-              <span>LeetCode</span>
-            </span>
-            <span class="click-hint">↗</span>
-          </a>
-
-          <a href="https://www.codechef.com/users/nabhitgarg" target="_blank" rel="noopener noreferrer" class="profile-btn">
-            <span class="btn-left">
-              <span class="platform-dot cc-dot"></span>
-              <span>CodeChef</span>
-            </span>
-            <span class="click-hint">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section id="education" class="panel">
-        <h2 class="section-title">Education</h2>
-        <div class="timeline">
-          <div class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">Manipal University Jaipur</span>
-              <span class="badge">2026 – 2030</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">B.Tech in Computer Science &amp; Engineering</span>
-            </div>
-          </div>
-
-          <div class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">PK International School, Pune</span>
-              <span class="badge">2024 – 2026</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">Class XII (Senior Secondary • PCM)</span>
-            </div>
-          </div>
-
-          <a href="#podar-modal" class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">Podar International School, Chinchwad, Pune</span>
-              <span class="badge">CBSE</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">Class X (Secondary Education)</span>
-              <span class="click-hint">View ↗</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 class="section-title">Certifications</h2>
-        <div class="timeline">
-          <a href="https://www.credly.com/badges/73cb1dce-bc31-4ff2-8be7-a8da24c406fe" target="_blank" rel="noopener noreferrer" class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">Introduction to Cybersecurity</span>
-              <span class="badge">2026</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">Cisco Networking Academy</span>
-              <span class="click-hint">Verify ↗</span>
-            </div>
-          </a>
-
-          <a href="https://www.credly.com/badges/705b5a50-c53b-4e8d-9409-0d917c7fba19/public_url" target="_blank" rel="noopener noreferrer" class="edu-box">
-            <div class="edu-header">
-              <span class="school-name">AWS Educate Getting Started with Security</span>
-              <span class="badge">2026</span>
-            </div>
-            <div class="degree-row">
-              <span class="degree-text">Amazon Web Services (AWS)</span>
-              <span class="click-hint">Verify ↗</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      
-
-      <section class="panel">
-        <h2 class="section-title">Let's Connect</h2>
-        <div class="connect-row">
-
-        <a href="mailto:contact.nabhitgarg@gmail.com" class="profile-btn">
-          <span class="btn-left">
-            <span class="platform-dot mail-dot"></span>
-            <span>contact.nabhitgarg@gmail.com</span>
-          </span>
-          <span class="click-hint">↗</span>
-        </a>
-          <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy email address">Copy</button>
-        </div>
-
-      </section>
-    </main>
-  </div>
-
-  <div id="podar-modal" class="modal-overlay">
-    <a href="#!" class="backdrop-close" aria-label="Close modal"></a>
-    <div class="modal-card">
-      <div class="modal-top">
-        <div>
-          <div class="modal-title">Podar International School</div>
-          <div class="modal-sub">Grade 1 to Grade 10 • CBSE</div>
-        </div>
-        <a href="#!" class="close-btn" aria-label="Close">×</a>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/nabhitgarg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
       </div>
-      <div class="modal-divider"></div>
-      <div class="achievement-box">
-        <div class="ach-header">Highlights</div>
-        <p class="ach-desc">
-          Completed foundational and secondary schooling under the CBSE curriculum while actively competing in school-level and district-level football tournaments.
-        </p>
+    </section>
+
+    <!-- 01 / PROJECTS -->
+    <section id="projects" class="section reveal">
+      <div class="section-header">
+        <span class="section-index">01 / PROJECTS</span>
+        <h2 class="section-title">Selected Builds</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Featured Tic-Tac-Toe Card -->
+        <a href="https://tictactoe-bynabhit.vercel.app/" target="_blank" rel="noopener noreferrer" class="card spot-card project-card project-wide">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="project-wide-inner">
+            <div class="project-copy">
+              <div class="tag-row">
+                <span class="tag tag-accent">Live</span>
+                <span class="tag">C Logic</span>
+              </div>
+              <h3>Tic-Tac-Toe Game</h3>
+              <p>2-player and single-player game built with core C logic.</p>
+              <span class="card-link">Open live game</span>
+            </div>
+
+            <!-- Decorative Tic-Tac-Toe visual grid graphic -->
+            <div class="ttt-art" aria-hidden="true">
+              <span class="ttt-cell">×</span>
+              <span class="ttt-cell"></span>
+              <span class="ttt-cell">○</span>
+              <span class="ttt-cell"></span>
+              <span class="ttt-cell is-accent">×</span>
+              <span class="ttt-cell"></span>
+              <span class="ttt-cell">○</span>
+              <span class="ttt-cell"></span>
+              <span class="ttt-cell">×</span>
+              <div class="ttt-line"></div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Personal Portfolio Card -->
+        <a href="https://portfolio-nabhitgarg.vercel.app/" target="_blank" rel="noopener noreferrer" class="card spot-card project-card">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="project-copy">
+            <div class="tag-row">
+              <span class="tag tag-accent">Live</span>
+              <span class="tag">HTML · CSS</span>
+            </div>
+            <h3>Personal Portfolio</h3>
+            <p>My first personal site built with HTML and CSS to track my projects and learning progress.</p>
+            <span class="card-link">Visit site</span>
+          </div>
+        </a>
+
+        <!-- GitHub Card -->
+        <a href="https://github.com/nabhitgarg" target="_blank" rel="noopener noreferrer" class="card spot-card project-card">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="project-copy">
+            <div class="tag-row">
+              <span class="tag">@nabhitgarg</span>
+            </div>
+            <h3>More on GitHub</h3>
+            <p>Source code, small C experiments, and projects I am currently working on.</p>
+            <span class="card-link">View GitHub profile</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02 / STACK -->
+    <section id="skills" class="section reveal">
+      <div class="section-header">
+        <span class="section-index">02 / STACK</span>
+        <h2 class="section-title">Skills &amp; Profiles</h2>
+      </div>
+
+      <div class="skills-layout">
+        <!-- Skills Card -->
+        <div class="card spot-card skills-card">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+
+          <div class="skill-group">
+            <span class="skill-label">Languages</span>
+            <div class="chip-row">
+              <span class="chip chip-primary">C</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-label">Tools &amp; Platforms</span>
+            <div class="chip-row">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Vercel</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-label">Currently Learning</span>
+            <div class="chip-row">
+              <span class="chip">Data Structures</span>
+              <span class="chip">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleek Compact Horizontal Coding Profile Link Cards -->
+        <div class="profiles-stack">
+          <a href="https://leetcode.com/u/nabhit/" target="_blank" rel="noopener noreferrer" class="card spot-card profile-row profile-lc">
+            <div class="card-rim" aria-hidden="true"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 6 3 12 8 18" />
+                <polyline points="16 6 21 12 16 18" />
+                <line x1="13.5" y1="4.5" x2="10.5" y2="19.5" />
+              </svg>
+            </div>
+            <div class="profile-info">
+              <h3>LeetCode</h3>
+              <span class="profile-handle">@nabhit</span>
+            </div>
+            <span class="card-link">Profile</span>
+          </a>
+
+          <a href="https://www.codechef.com/users/nabhitgarg" target="_blank" rel="noopener noreferrer" class="card spot-card profile-row profile-cc">
+            <div class="card-rim" aria-hidden="true"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <polyline points="7.5 10 10.5 12.5 7.5 15" />
+                <line x1="12.5" y1="15" x2="16.5" y2="15" />
+              </svg>
+            </div>
+            <div class="profile-info">
+              <h3>CodeChef</h3>
+              <span class="profile-handle">@nabhitgarg</span>
+            </div>
+            <span class="card-link">Profile</span>
+          </a>
+
+          <a href="https://github.com/nabhitgarg" target="_blank" rel="noopener noreferrer" class="card spot-card profile-row">
+            <div class="card-rim" aria-hidden="true"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="profile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.94 3.2 9.13 7.64 10.61.56.1.76-.24.76-.54v-1.9c-3.11.68-3.77-1.32-3.77-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.61 1.21 3.25.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54 4.44-1.48 7.63-5.67 7.63-10.61C23.25 5.48 18.27.5 12 .5Z"/>
+              </svg>
+            </div>
+            <div class="profile-info">
+              <h3>GitHub</h3>
+              <span class="profile-handle">@nabhitgarg</span>
+            </div>
+            <span class="card-link">Profile</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / EDUCATION -->
+    <section id="education" class="section reveal">
+      <div class="section-header">
+        <span class="section-index">03 / EDUCATION</span>
+        <h2 class="section-title">Academic Path</h2>
+      </div>
+
+      <div class="edu-list">
+        <div class="card edu-card is-static">
+          <div class="edu-main">
+            <h3>Manipal University Jaipur</h3>
+            <p>B.Tech in Computer Science &amp; Engineering</p>
+          </div>
+          <span class="edu-period">2026 – 2030</span>
+        </div>
+
+        <div class="card edu-card is-static">
+          <div class="edu-main">
+            <h3>PK International School, Pune</h3>
+            <p>Class XII (Senior Secondary, PCM)</p>
+          </div>
+          <span class="edu-period">2024 – 2026</span>
+        </div>
+
+        <button type="button" class="card spot-card edu-card is-button" id="open-podar">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="edu-main">
+            <h3>Podar International School, Chinchwad, Pune</h3>
+            <p>Class X (Secondary Education · CBSE)</p>
+          </div>
+          <span class="card-link">View highlights</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 04 / CERTIFICATIONS -->
+    <section id="certifications" class="section reveal">
+      <div class="section-header">
+        <span class="section-index">04 / CERTIFICATIONS</span>
+        <h2 class="section-title">Verified Credentials</h2>
+      </div>
+
+      <div class="certs-grid">
+        <a href="https://www.credly.com/badges/73cb1dce-bc31-4ff2-8be7-a8da24c406fe" target="_blank" rel="noopener noreferrer" class="card spot-card cert-card">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="cert-head">
+            <span class="tag">2026</span>
+            <span class="card-link">Verify badge</span>
+          </div>
+          <h3>Introduction to Cybersecurity</h3>
+          <p>Cisco Networking Academy</p>
+        </a>
+
+        <a href="https://www.credly.com/badges/705b5a50-c53b-4e8d-9409-0d917c7fba19/public_url" target="_blank" rel="noopener noreferrer" class="card spot-card cert-card">
+          <div class="card-rim" aria-hidden="true"></div>
+          <div class="card-sheen" aria-hidden="true"></div>
+          <div class="cert-head">
+            <span class="tag">2026</span>
+            <span class="card-link">Verify badge</span>
+          </div>
+          <h3>AWS Educate Getting Started with Security</h3>
+          <p>Amazon Web Services (AWS)</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 / CONNECT -->
+    <section id="contact" class="section reveal">
+      <div class="card spot-card contact-card">
+        <div class="card-rim" aria-hidden="true"></div>
+        <div class="card-sheen" aria-hidden="true"></div>
+        <div class="contact-copy">
+          <span class="section-index">05 / CONNECT</span>
+          <h2>Let's Connect</h2>
+          <p>Always down to collaborate on a project or talk about C and tech.</p>
+        </div>
+
+        <div class="contact-inline">
+          <a href="mailto:contact.nabhitgarg@gmail.com" class="email-address">
+            contact.nabhitgarg@gmail.com
+          </a>
+          <button type="button" class="copy-btn" id="copy-email" aria-label="Copy email address">
+            Copy
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Nabhit Garg</span>
+      <div class="footer-links">
+        <a href="https://github.com/nabhitgarg" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/nabhit/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="https://www.codechef.com/users/nabhitgarg" target="_blank" rel="noopener noreferrer">CodeChef</a>
+        <a href="#top" class="back-top">Back to top</a>
       </div>
     </div>
+  </footer>
+
+  <!-- Podar Highlights Modal -->
+  <div class="modal-backdrop" id="podar-modal" role="dialog" aria-modal="true" aria-labelledby="podar-title" hidden>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="close-podar" aria-label="Close modal">×</button>
+      <span class="tag">Grade 1 to Grade 10 · CBSE</span>
+      <h3 id="podar-title">Podar International School</h3>
+      <p class="modal-sub">Chinchwad, Pune</p>
+      <div class="modal-divider"></div>
+      <span class="modal-label">Highlights</span>
+      <p class="modal-text">
+        Completed foundational and secondary schooling under the CBSE curriculum while actively competing in school-level and district-level football tournaments.
+      </p>
+    </div>
   </div>
-  <script>
-    document.querySelectorAll('.panel').forEach((panel) => {
-      const updateGlare = (clientX, clientY) => {
-        const rect = panel.getBoundingClientRect();
-        panel.style.setProperty('--mouse-x', `${clientX - rect.left}px`);
-        panel.style.setProperty('--mouse-y', `${clientY - rect.top}px`);
-      };
 
-      panel.addEventListener('mousemove', (e) => {
-        updateGlare(e.clientX, e.clientY);
-      });
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      panel.addEventListener('touchstart', (e) => {
-        if (e.touches.length > 0) {
-          updateGlare(e.touches[0].clientX, e.touches[0].clientY);
-          panel.classList.add('is-glaring');
-        }
-      }, { passive: true });
-
-      panel.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) {
-          updateGlare(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-
-      panel.addEventListener('touchend', () => {
-        panel.classList.remove('is-glaring');
-      });
-    });
-
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText('contact.nabhitgarg@gmail.com').then(() => {
-          copyEmailBtn.textContent = 'Copied!';
-          setTimeout(() => {
-            copyEmailBtn.textContent = 'Copy';
-          }, 2000);
-        });
-      });
-    }
-
-  </script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>
