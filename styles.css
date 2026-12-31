@@ -420,7 +420,8 @@ button {
 }
 
 a.card:hover,
-button.card:hover {
+button.card:hover,
+.card.spot-card:hover {
   background: rgba(22, 25, 34, 0.72);
   border-color: rgba(255, 255, 255, 0.32);
   border-top-color: rgba(255, 255, 255, 0.58);
