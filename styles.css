@@ -421,7 +421,8 @@ button {
 
 a.card:hover,
 button.card:hover,
-.card.spot-card:hover {
+.card.spot-card:hover,
+.card.spot-card.is-touching {
   background: rgba(22, 25, 34, 0.72);
   border-color: rgba(255, 255, 255, 0.32);
   border-top-color: rgba(255, 255, 255, 0.58);
@@ -472,7 +473,9 @@ button.card:hover,
 }
 
 .spot-card:hover .card-rim,
-.spot-card:hover .card-sheen {
+.spot-card:hover .card-sheen,
+.spot-card.is-touching .card-rim,
+.spot-card.is-touching .card-sheen {
   opacity: 1;
 }
 
@@ -1171,6 +1174,12 @@ button.card:hover .card-link,
     height: 42px;
     padding: 0 14px;
     font-size: 0.84rem;
+  }
+
+  .card.spot-card.is-touching {
+    transform: scale(0.988);
+    border-color: rgba(255, 255, 255, 0.34);
+    border-top-color: rgba(255, 255, 255, 0.6);
   }
 
   .card {

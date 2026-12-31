@@ -71,14 +71,35 @@
   }, { passive: true });
   onScroll();
 
-  // Mouse-tracking spotlight border glow + soft interior sheen (fine pointers only for smooth mobile scroll)
+  // Mouse-tracking spotlight on desktop + responsive touch glare on phones (zero scroll jank)
+  const spotCards = document.querySelectorAll(".spot-card");
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".spot-card").forEach((card) => {
+    spotCards.forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
         card.style.setProperty("--my", `${e.clientY - r.top}px`);
       }, { passive: true });
+    });
+  } else {
+    spotCards.forEach((card) => {
+      const setTouchPos = (touch) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${touch.clientX - r.left}px`);
+        card.style.setProperty("--my", `${touch.clientY - r.top}px`);
+      };
+      card.addEventListener("touchstart", (e) => {
+        if (e.touches.length > 0) {
+          setTouchPos(e.touches[0]);
+          card.classList.add("is-touching");
+        }
+      }, { passive: true });
+      card.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 0) setTouchPos(e.touches[0]);
+      }, { passive: true });
+      const clearTouch = () => card.classList.remove("is-touching");
+      card.addEventListener("touchend", clearTouch, { passive: true });
+      card.addEventListener("touchcancel", clearTouch, { passive: true });
     });
   }
 
