@@ -10,6 +10,8 @@
     .filter(Boolean);
 
   let currentSec = "";
+  let manualLockTimer = null;
+  let manualLock = false;
 
   function moveNavPill(activeLink) {
     if (!navPill) return;
@@ -34,11 +36,35 @@
     moveNavPill(activeEl);
   }
 
+  // Respect explicit nav clicks so clicking "Certs" never gets hijacked by "Contact"
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetId = link.dataset.sec;
+      if (!targetId) return;
+      manualLock = true;
+      setActiveNav(targetId);
+      clearTimeout(manualLockTimer);
+      manualLockTimer = setTimeout(() => {
+        manualLock = false;
+      }, 900);
+    });
+  });
+
+  // Cancel the click lock immediately if the user manually scrolls
+  const releaseLock = () => {
+    if (manualLock) {
+      manualLock = false;
+      clearTimeout(manualLockTimer);
+    }
+  };
+  window.addEventListener("wheel", releaseLock, { passive: true });
+  window.addEventListener("touchmove", releaseLock, { passive: true });
+
   function updateActiveSection() {
-    if (!sections.length) return;
+    if (!sections.length || manualLock) return;
     const atBottom =
       window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 40;
+      document.documentElement.scrollHeight - 6;
 
     if (atBottom) {
       setActiveNav(sections[sections.length - 1].id);
