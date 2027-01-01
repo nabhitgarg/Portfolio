@@ -806,6 +806,10 @@ button.card:hover .card-link,
   gap: 16px;
 }
 
+.cert-wide {
+  grid-column: 1 / -1;
+}
+
 .cert-card {
   display: flex;
   flex-direction: column;
